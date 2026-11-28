@@ -77,6 +77,8 @@ OCZEKIWANE = {
     "literki-i-cyferki/dokumenty/index.html",
     "kolorowanki/index.html",
     "kolorowanki/dokumenty/index.html",
+    "bajki-do-sluchania/index.html",
+    "bajki-do-sluchania/dokumenty/index.html",
     "kontakt/index.html",
     "o-kidalu/index.html",
     "poradnik/index.html",
