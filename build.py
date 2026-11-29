@@ -67,7 +67,18 @@ APPS = {
     "czytanie": "com.readbysyllables.app",
     "literki": "com.literkiicyferki.app",
     "kolorowanka": "com.kidalu.coloring",
+    "audiobajki": "com.kidalu.audiobooks",
 }
+
+# Aplikacje dostępne tylko w części języków: bajki są czytane po polsku, więc
+# podstrona, domek w lesie i dokumenty istnieją tylko w polskiej wersji strony.
+# Aplikacja spoza słownika jest we wszystkich językach.
+APP_LANGS: dict[str, set[str]] = {"audiobajki": {"pl"}}
+
+
+def apps_for(lang: str) -> list[str]:
+    """Aplikacje, które mają stronę w danym języku (kolejność jak w APPS)."""
+    return [k for k in APPS if lang in APP_LANGS.get(k, {lang})]
 
 # Aplikacje, które są już opublikowane w Google Play. Aplikacja spoza zbioru ma
 # podstronę, ale zamiast przycisku sklepu plakietkę „wkrótce” i nie deklaruje
@@ -125,6 +136,8 @@ VARIANTS = {
     "img/owl-literki.webp": (240, 480),
     "img/house-kolorowanka.webp": (240, 480),
     "img/owl-kolorowanka.webp": (240, 480),
+    "img/house-audiobajki.webp": (240, 480),
+    "img/owl-audiobajki.webp": (240, 480),
     "img/logo-kidalu.webp": (160,),
     "img/butterfly.webp": (120,),
     "img/team-dawid-adamczyk.webp": (320,),
@@ -167,14 +180,12 @@ def page_urls(c: dict, lang: str) -> dict[str, str]:
     """Mapa klucz strony -> adres URL, dla jednego języka."""
     s = c["slugs"]
     p = prefix(lang)
+    urls = {"home": f"{p}/"}
+    for app_key in apps_for(lang):
+        urls[app_key] = f"{p}/{s[app_key]}/"
+        urls[f"{app_key}_docs"] = f"{p}/{s[app_key]}/{s['docs']}/"
     return {
-        "home": f"{p}/",
-        "czytanie": f"{p}/{s['czytanie']}/",
-        "czytanie_docs": f"{p}/{s['czytanie']}/{s['docs']}/",
-        "literki": f"{p}/{s['literki']}/",
-        "literki_docs": f"{p}/{s['literki']}/{s['docs']}/",
-        "kolorowanka": f"{p}/{s['kolorowanka']}/",
-        "kolorowanka_docs": f"{p}/{s['kolorowanka']}/{s['docs']}/",
+        **urls,
         "kontakt": f"{p}/{s['kontakt']}/",
         "o_nas": f"{p}/{s['o_nas']}/",
         "poradnik": f"{p}/{s['poradnik']}/",
@@ -190,7 +201,8 @@ def doc_path(app_key: str, lang: str) -> Path:
 
 
 def doc_langs(app_key: str) -> list[str]:
-    return [l for l in available_langs() if doc_path(app_key, l).exists()]
+    return [l for l in available_langs()
+            if app_key in apps_for(l) and doc_path(app_key, l).exists()]
 
 
 def alternates(key: str) -> dict[str, str]:
@@ -217,7 +229,7 @@ def legal_links(c: dict, urls: dict[str, str], lang: str) -> list[dict]:
     """
     return [
         {"name": c["apps"][app_key]["name"], "url": urls[f"{app_key}_docs"]}
-        for app_key in APPS
+        for app_key in apps_for(lang)
         if lang in doc_langs(app_key)
     ]
 
@@ -463,7 +475,7 @@ def build() -> list[Path]:
         written.append(_write(urls["home"], env.get_template("home.html.jinja").render(**ctx)))
         pages.append(Page(urls["home"], lang, "home", lang_src + [TEMPLATES / "home.html.jinja"]))
 
-        for app_key in APPS:
+        for app_key in apps_for(lang):
             docs_key = f"{app_key}_docs"
             docs_url = urls[docs_key] if lang in doc_langs(app_key) else None
 

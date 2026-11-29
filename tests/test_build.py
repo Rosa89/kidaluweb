@@ -179,6 +179,7 @@ DOC_ANCHORS = {
     "czytanie": ["privacy", "terms", "about", "delete"],
     "literki": ["privacy", "about", "teachers", "deletion"],
     "kolorowanka": ["privacy", "about", "deletion"],
+    "audiobajki": ["privacy", "terms", "about", "delete"],
 }
 
 
@@ -251,8 +252,8 @@ def test_strona_dokumentow_i_hreflang_tylko_gdy_istnieje_przeklad():
     """Strona dokumentów i jej alternatywy hreflang mają istnieć dokładnie dla
     tych języków, dla których jest plik content/docs/<app>.<lang>.html."""
     build.build()
-    for app_key in build.APPS:
-        for lang in build.available_langs():
+    for lang in build.available_langs():
+        for app_key in build.apps_for(lang):
             urls = build.page_urls(build.load_lang(lang), lang)
             target = build.OUT / urls[f"{app_key}_docs"].strip("/") / "index.html"
             exists = build.doc_path(app_key, lang).exists()
@@ -388,15 +389,16 @@ APP_STORE_ID_URLS = {
 
 
 def test_app_store_dla_wszystkich_aplikacji():
-    """Apple zaakceptowało wszystkie trzy aplikacje: każda podstrona ma przycisk
-    Google Play i App Store oraz obie platformy w danych strukturalnych."""
-    assert build.PLAY_LIVE == set(build.APPS), "ten test opisuje dzisiejszy stan sklepów"
-    assert build.APP_STORE_LIVE == set(build.APPS), "ten test opisuje dzisiejszy stan sklepów"
+    """Apple zaakceptowało trzy pierwsze aplikacje: każda ich podstrona ma przycisk
+    Google Play i App Store oraz obie platformy w danych strukturalnych. Bajki do
+    słuchania czekają na produkcję w Google Play i nie mają wersji na iOS."""
+    assert build.PLAY_LIVE == set(APP_STORE_ID_URLS), "ten test opisuje dzisiejszy stan sklepów"
+    assert build.APP_STORE_LIVE == set(APP_STORE_ID_URLS), "ten test opisuje dzisiejszy stan sklepów"
     build.build()
     labels = {l: build.load_lang(l)["app_page"] for l in build.available_langs()}
     for lang in build.available_langs():
         urls = build.page_urls(build.load_lang(lang), lang)
-        for app_key in build.APPS:
+        for app_key in APP_STORE_ID_URLS:
             html = _page(urls[app_key])
             assert f'<a class="play" href="{build.play_url(app_key)}">{labels[lang]["play"]}</a>' in html, (app_key, lang)
             assert f'<a class="play" href="{APP_STORE_ID_URLS[app_key]}">{labels[lang]["app_store"]}</a>' in html, (app_key, lang)
@@ -442,7 +444,7 @@ def test_o_kidalu_pokazuje_autorow_ze_zdjeciami_i_app_store():
             assert f'alt="{member["name"]}"' in html, (lang, member["name"])
             assert (build.ASSETS / member["photo"]).exists(), member["photo"]
             assert f'href="{member["linkedin"]}"' in html, (lang, member["name"])
-        for app_key in build.APPS:
+        for app_key in APP_STORE_ID_URLS:
             assert f'href="{APP_STORE_ID_URLS[app_key]}"' in html, (lang, app_key)
 
 
@@ -732,7 +734,7 @@ def test_podstrona_aplikacji_ma_wlasny_tytul_i_opis():
     for lang in build.available_langs():
         c = build.load_lang(lang)
         urls = build.page_urls(c, lang)
-        for key in build.APPS:
+        for key in build.apps_for(lang):
             html = _page(urls[key])
             app = c["apps"][key]
             assert f"<title>{escape(app['seo_title'])}</title>" in html, (lang, key)
@@ -814,3 +816,29 @@ def test_artykul_linkuje_w_tresci_do_stron_w_swoim_jezyku():
                     assert not h.startswith(("/de/", "/en/")), (a.url, h)
                 else:
                     assert h.startswith(f"/{lang}/"), (a.url, h)
+
+
+# --- Bajki do słuchania: tylko po polsku, przed publikacją w Google Play ---
+
+def test_bajki_do_sluchania_tylko_w_polskiej_wersji():
+    """Bajki są czytane po polsku, więc podstrona, domek w lesie i dokumenty
+    istnieją tylko w polskiej wersji strony — niemiecka i angielska ich nie
+    pokazują ani nie podają w hreflang."""
+    build.build()
+    pl = build.page_urls(build.load_lang("pl"), "pl")
+    assert pl["audiobajki"] == "/bajki-do-sluchania/"
+    assert pl["audiobajki_docs"] == "/bajki-do-sluchania/dokumenty/"
+    page = _page(pl["audiobajki"])
+    assert "play--soon" in page  # do publikacji w Google Play: „Wkrótce”
+    assert "MobileApplication" not in page
+    assert 'href="/bajki-do-sluchania/dokumenty/"' in page
+    assert 'class="grove-slot grove-slot--audiobajki"' in _page(pl["home"])
+    assert 'href="/bajki-do-sluchania/dokumenty/"' in _page(pl["kontakt"])  # stopka
+    for lang in ("de", "en"):
+        assert "audiobajki" not in build.apps_for(lang)
+        urls = build.page_urls(build.load_lang(lang), lang)
+        assert "audiobajki" not in urls
+        assert "grove-slot--audiobajki" not in _page(urls["home"]), lang
+        assert "bajki-do-sluchania" not in _page(urls["home"]), lang
+    assert build.alternates("audiobajki") == {"pl": "/bajki-do-sluchania/"}
+    assert not (build.OUT / "de" / "bajki-do-sluchania").exists()

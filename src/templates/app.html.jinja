@@ -8,7 +8,8 @@
 {% set art = {
   'czytanie': {'house':[900,770],  'owl':[900,939]},
   'literki':  {'house':[900,1066], 'owl':[1024,1036]},
-  'kolorowanka': {'house':[900,837], 'owl':[667,647]}
+  'kolorowanka': {'house':[900,837], 'owl':[667,647]},
+  'audiobajki': {'house':[900,846], 'owl':[547,648]}
 }[page_key] %}
 {# sizes z reguł .ph-house{height:clamp(110px,14vw,190px)} i .ph-owl{height:clamp(100px,12.4vw,168px)}:
    szerokość to wysokość razy proporcje grafiki. #}
@@ -84,7 +85,8 @@
         <li><span class="tick tick--shield">{{ ico.icon('shield') }}</span>{{ p }}</li>
         {% endfor %}
       </ul>
-      <p class="fine">{{ c.app_page.compliance }}</p>
+      {# Aplikacja tylko na Androida ma własne zdanie — wspólne wspomina App Store. #}
+      <p class="fine">{{ app.compliance if app.compliance is defined else c.app_page.compliance }}</p>
       {% if docs_url %}
       <p><a class="ghost" href="{{ docs_url }}">{{ app.docs_label }}</a></p>
       {% endif %}

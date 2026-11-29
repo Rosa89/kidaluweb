@@ -1,0 +1,239 @@
+<nav class="doc-toc">
+    <a href="#privacy">Polityka prywatności</a>
+    <a href="#terms">Regulamin</a>
+    <a href="#about">O aplikacji</a>
+    <a href="#delete">Usuwanie danych</a>
+  </nav>
+
+<!-- ══════════════════ POLITYKA PRYWATNOŚCI ══════════════════ -->
+<article class="doc-section" id="privacy">
+  <h2>Polityka prywatności</h2>
+  <p class="dates"><b>Wejście w życie:</b> 1 grudnia 2026 &nbsp;·&nbsp; <b>Ostatnia aktualizacja:</b> 1 grudnia 2026</p>
+  <p class="lede">Aplikacja „Bajki do słuchania dla dzieci" (na ekranie telefonu pod ikoną: Bajki do słuchania) to bajki czytane przez lektora, z ilustracjami, muzyką i efektami dźwiękowymi, dla dzieci od 3 lat. Jest przeznaczona do używania pod nadzorem rodzica lub opiekuna. Aplikacja nie ma kont — nie ma w niej rejestracji, logowania ani profilu — i nie zbiera danych, które bezpośrednio identyfikują Ciebie lub dziecko (imienia, adresu e-mail, numeru telefonu, lokalizacji). Przetwarzane są wyłącznie identyfikatory techniczne i statystyki użycia opisane w sekcji 2.</p>
+
+  <h2>1. Kto jest administratorem danych</h2>
+  <p>Współadministratorami danych, z równym udziałem w projekcie, są:</p>
+  <ul>
+    <li><b>Sebastian Rosiński</b></li>
+    <li><b>Dawid Adamczyk</b></li>
+  </ul>
+  <p>Żądanie dotyczące danych możesz zgłosić na adres <a href="mailto:support@kidalu.com">support@kidalu.com</a>. Zgodnie z art. 26 RODO informujemy, że obowiązki wynikające z ochrony danych wykonujemy wspólnie: na żądania odpowiada ten z nas, który pierwszy odbierze wiadomość, a zgłoszenia naruszeń obsługujemy razem.</p>
+
+  <h2>2. Jakie dane przetwarzamy</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Kategoria</th><th>Co konkretnie</th><th>W jakim celu</th><th>Gdzie trafia</th></tr></thead>
+    <tbody>
+      <tr><td>Statystyka użycia</td><td>Identyfikator instancji aplikacji nadany przez Firebase oraz zdarzenia w trzech grupach. <b>Słuchanie:</b> otwarcie bajki (jej identyfikator, kategoria i to, czy jest darmowa), przybliżony postęp słuchania (0–25%, 25–50%, 50–75%, 75–100%) i wysłuchanie do końca. <b>Funkcje:</b> dodanie bajki do ulubionych i usunięcie z nich, włączenie wyłącznika czasowego (wyłącznie wybrany czas), wybór kategorii, wyszukiwarka (wyłącznie przedział liczby wyników — nigdy wpisana fraza). <b>Zakup:</b> wejście na ekran Premium i miejsce, z którego nastąpiło, wynik bramki rodzicielskiej, wybrany plan, rozpoczęcie, zakończenie, anulowanie, oczekiwanie na płatność, błąd i przywrócenie zakupu — bez ceny i identyfikatora transakcji. Do tego cechy instalacji: czy subskrypcja jest aktywna, oznaczenie aplikacji dziecięcej, oraz zdarzenia automatyczne Firebase (pierwsze uruchomienie, sesja, aktualizacja, wyświetlenie ekranu). Do tego przybliżona lokalizacja (kraj, region), którą Google wylicza z adresu IP połączenia — samego adresu IP Firebase Analytics nie zapisuje</td><td>Sprawdzenie, których bajek dzieci słuchają do końca, które funkcje są używane i gdzie rodzice rezygnują z zakupu; zbiorcze liczenie zakupów na potrzeby kampanii reklamowych kierowanych do rodziców — bez reklam personalizowanych i bez remarketingu</td><td>Firebase Analytics (Google)</td></tr>
+      <tr><td>Dostęp do nagrań</td><td>Anonimowy identyfikator użytkownika generowany losowo na urządzeniu (ten sam, który służy do obsługi subskrypcji). Serwer pyta RevenueCat, czy subskrypcja jest aktywna, i wydaje krótkotrwały klucz (najwyżej na 12 godzin) do pobrania nagrań. Jak przy każdym połączeniu internetowym serwer widzi adres IP urządzenia</td><td>Wydanie nagrań bajek tylko tym, którzy mają do nich prawo: darmowe bajki każdemu, pozostałe przy aktywnej subskrypcji</td><td>Nasz serwer bajek (Cloudflare)</td></tr>
+      <tr><td>Lista bajek</td><td>Zapytanie o aktualną listę bajek i okładki nowych bajek — bez żadnego identyfikatora</td><td>Pokazanie nowych bajek bez aktualizacji aplikacji</td><td>Nasz serwer bajek (Cloudflare)</td></tr>
+      <tr><td>Subskrypcja</td><td>Anonimowy identyfikator użytkownika generowany losowo na urządzeniu, identyfikator transakcji, wybrany plan, daty rozpoczęcia, odnowienia i końca subskrypcji lub okresu próbnego</td><td>Odblokowanie wszystkich bajek, przywrócenie subskrypcji po ponownej instalacji</td><td>RevenueCat, Google Play Billing</td></tr>
+      <tr><td>Ulubione, pobrane nagrania i ustawienia</td><td>Lista ulubionych bajek, pobrane nagrania i ilustracje, ostatnio znany stan subskrypcji</td><td>Zapamiętanie ulubionych bajek i odtwarzanie bez ponownego pobierania</td><td>Wyłącznie pamięć urządzenia</td></tr>
+    </tbody>
+  </table></div>
+  <p>Identyfikator instancji Firebase nie jest powiązany z żadną osobą — jest nadawany aplikacji na urządzeniu i zmienia się po odinstalowaniu aplikacji lub wyczyszczeniu jej danych. Do zdarzeń nie dopisujemy identyfikatora użytkownika: aplikacja nie ma kont, więc nie ma czego dopisywać.</p>
+
+  <h2>3. Serwer bajek a Twoje dane</h2>
+  <p>Nagrania, ilustracje i teksty bajek aplikacja pobiera z naszego serwera, działającego w infrastrukturze Cloudflare. Serwer <b>nie zakłada konta ani profilu</b>. Żeby zdecydować, czy wydać nagranie, dostaje wyłącznie anonimowy identyfikator wylosowany na urządzeniu i pyta RevenueCat, czy przypisana do niego subskrypcja jest aktywna. Odpowiedź pamięta najwyżej przez 5 minut i nigdzie jej nie zapisuje.</p>
+  <p>Ruch idzie w jedną stronę: aplikacja z serwera <b>pobiera</b> bajki i niczego na nim <b>nie zapisuje</b>. Nie trafia tam lista ulubionych, historia słuchania ani żadne ustawienia — to wszystko zostaje w pamięci urządzenia. Jak przy każdym połączeniu internetowym serwer widzi adres IP urządzenia, a Cloudflare przechowuje go w technicznych logach przez kilka dni; nie łączymy tych logów z niczym innym i nie budujemy na nich żadnego profilu.</p>
+
+  <div class="box box--warn">
+    <p><b>Czego nie zbieramy:</b> imienia i nazwiska, adresu e-mail, hasła, numeru telefonu, danych lokalizacji, listy kontaktów, zdjęć, nagrań dźwięku ani obrazu. Aplikacja o te dane nie pyta i nie używa mikrofonu ani aparatu. Na Androidzie deklaruje wyłącznie uprawnienia potrzebne do działania: dostęp do internetu oraz odtwarzanie w tle (żeby bajka grała przy wygaszonym ekranie i dało się ją zatrzymać z powiadomienia).</p>
+    <p>Nie zbieramy identyfikatora reklamowego (Advertising ID) — uprawnienie do niego jest jawnie usunięte z aplikacji.</p>
+  </div>
+
+  <h2>4. Ochrona dzieci</h2>
+  <ul>
+    <li>Aplikacja nie wyświetla reklam — żadnych, w żadnej formie.</li>
+    <li>Nie stosujemy reklam personalizowanych ani profilowania behawioralnego.</li>
+    <li>Nie łączymy danych z tej aplikacji z danymi z innych aplikacji ani serwisów.</li>
+    <li>Nie przekazujemy danych podmiotom trzecim w celach marketingowych i nie sprzedajemy ich.</li>
+    <li>Aplikacja nie zakłada kont dzieciom ani nikomu innemu, więc nie prosi dziecka o żadne dane.</li>
+    <li>Ekran Premium, zakup i linki prowadzące poza aplikację są ukryte za bramką rodzicielską — zadaniem z dodawania, którego małe dziecko nie rozwiąże. Trzy błędne odpowiedzi pod rząd blokują bramkę na dziesięć minut.</li>
+  </ul>
+  <p>Działamy zgodnie z amerykańską ustawą COPPA, art. 8 RODO oraz zasadami programu Google Play Families.</p>
+
+  <h2>5. Usługi zewnętrzne</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Usługa</th><th>Rola</th><th>Polityka prywatności</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudflare</td><td>Serwer, z którego aplikacja pobiera bajki i listę bajek</td><td><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">cloudflare.com/privacypolicy</a></td></tr>
+      <tr><td>Firebase Analytics (Google)</td><td>Statystyka użycia funkcji aplikacji</td><td><a href="https://firebase.google.com/support/privacy" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+      <tr><td>RevenueCat</td><td>Obsługa i weryfikacja subskrypcji</td><td><a href="https://www.revenuecat.com/privacy" rel="noopener">revenuecat.com/privacy</a></td></tr>
+      <tr><td>Google Play Billing</td><td>Przetwarzanie płatności i dystrybucja aplikacji na Androidzie</td><td><a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>6. Subskrypcja</h2>
+  <ul>
+    <li>Trzy bajki są dostępne za darmo. Wszystkie pozostałe odblokowuje <b>subskrypcja Kidalu Premium</b> — miesięczna albo roczna. Aktualną cenę widzisz w aplikacji przed zakupem; podaje ją Google Play w Twojej walucie.</li>
+    <li>Subskrypcja może zaczynać się od bezpłatnego okresu próbnego. Google Play wymaga przy nim podania metody płatności, ale nie pobiera opłaty, jeśli anulujesz subskrypcję przed końcem okresu próbnego.</li>
+    <li>Subskrypcja odnawia się automatycznie. Anulujesz ją w dowolnej chwili w Google Play (Profil → Płatności i subskrypcje → Subskrypcje); dostęp trwa do końca opłaconego okresu.</li>
+    <li>Nie przechowujemy danych karty płatniczej ani danych bankowych. Płatność obsługuje w całości Google Play.</li>
+    <li>Subskrypcja jest powiązana wyłącznie z anonimowym identyfikatorem losowanym na urządzeniu i z Twoim kontem Google Play — nie wiemy i nie możemy się dowiedzieć, kto ją kupił.</li>
+    <li>Subskrypcję przywracasz przyciskiem „Przywróć zakup" na ekranie Premium.</li>
+    <li>Zwroty realizuje Google Play zgodnie ze swoim regulaminem.</li>
+  </ul>
+
+  <h2>7. Jak długo przechowujemy dane</h2>
+  <ul>
+    <li><b>Ulubione, pobrane nagrania i ustawienia</b> — do momentu odinstalowania aplikacji lub wyczyszczenia jej danych. Znikają razem z aplikacją.</li>
+    <li><b>Dane statystyczne</b> — przechowywane przez Firebase Analytics zgodnie z ustawieniami projektu, maksymalnie 14 miesięcy.</li>
+    <li><b>Techniczne logi serwera bajek</b> — kilka dni, zgodnie z ustawieniami Cloudflare.</li>
+    <li><b>Dane subskrypcji</b> — przez okres trwania subskrypcji, a potem przez okres wymagany przepisami podatkowymi i rachunkowymi.</li>
+  </ul>
+
+  <h2>8. Twoje prawa</h2>
+  <p>Masz prawo żądać dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania, a także wnieść sprzeciw wobec przetwarzania i skargę do organu nadzorczego — do organu właściwego dla Twojego miejsca zamieszkania lub do właściwego dla nas Prezesa Urzędu Ochrony Danych Osobowych (UODO) (art. 77 RODO).</p>
+  <p>Ponieważ aplikacja nie ma kont, nie jesteśmy w stanie powiązać danych statystycznych z konkretną osobą ani urządzeniem — dlatego najskuteczniejszą drogą usunięcia danych z urządzenia jest wyczyszczenie danych aplikacji albo jej odinstalowanie. Szczegóły opisaliśmy w zakładce <b>Usuwanie danych</b>.</p>
+
+  <h2>9. Zmiany polityki</h2>
+  <p>O istotnych zmianach poinformujemy w opisie aktualizacji aplikacji w Google Play. Aktualna wersja jest zawsze dostępna pod tym adresem, z datą ostatniej zmiany na górze strony.</p>
+
+  <h2>10. Kontakt</h2>
+  <p>Napisz na adres <a href="mailto:support@kidalu.com">support@kidalu.com</a>.</p>
+  <div class="people">
+    <div class="person"><b>Sebastian Rosiński</b> — <span class="role">Współadministrator danych</span></div>
+    <div class="person"><b>Dawid Adamczyk</b> — <span class="role">Współadministrator danych</span></div>
+  </div>
+</article>
+
+<!-- ══════════════════ REGULAMIN ══════════════════ -->
+<article class="doc-section" id="terms">
+  <h2>Regulamin</h2>
+  <p class="dates"><b>Wejście w życie:</b> 1 grudnia 2026 &nbsp;·&nbsp; <b>Ostatnia aktualizacja:</b> 1 grudnia 2026</p>
+  <p class="lede">Regulamin opisuje zasady korzystania z aplikacji „Bajki do słuchania dla dzieci". Jest krótki, bo i aplikacja jest prosta: nie ma w niej kont i nie ma niczego, co trzeba by od Ciebie wyciągnąć, żeby zaczęła działać.</p>
+
+  <h2>1. Postanowienia ogólne</h2>
+  <ol>
+    <li>Regulamin określa zasady korzystania z aplikacji „Bajki do słuchania dla dzieci" (dalej: „Aplikacja"), dostępnej w Google Play na Androida. Na ekranie urządzenia Aplikacja jest podpisana „Bajki do słuchania".</li>
+    <li>Aplikację wydaje i prowadzi Sebastian Rosiński (dalej: „Operator"), we współpracy z Dawidem Adamczykiem. Dane kontaktowe znajdziesz na końcu Regulaminu.</li>
+    <li>Aplikacja służy do słuchania bajek czytanych przez lektora, z ilustracjami, muzyką i efektami dźwiękowymi.</li>
+    <li>Aplikacja działa po polsku i jest przeznaczona dla dzieci od 3 lat korzystających z niej pod opieką osoby dorosłej.</li>
+    <li>Korzystanie z Aplikacji oznacza akceptację Regulaminu.</li>
+  </ol>
+
+  <h2>2. Aplikacja nie ma kont</h2>
+  <ol>
+    <li>Żeby korzystać z Aplikacji, <b>nie zakładasz konta i się nie logujesz</b>. Nie ma rejestracji adresem e-mail, nie ma logowania przez Google ani Facebooka, nie ma profilu ani kodów zaproszeniowych.</li>
+    <li>Ulubione bajki i pobrane nagrania są zapisane na urządzeniu i nie przenoszą się na inne urządzenia. Subskrypcja przenosi się razem z kontem Google Play.</li>
+  </ol>
+
+  <h2>3. Bajki darmowe i Kidalu Premium</h2>
+  <ol>
+    <li>Trzy bajki są dostępne bezpłatnie, żeby dało się sprawdzić, czy Aplikacja odpowiada dziecku.</li>
+    <li>Wszystkie pozostałe bajki, także te dodawane później, odblokowuje <b>subskrypcja Kidalu Premium</b> — miesięczna albo roczna, odnawiana automatycznie do czasu anulowania.</li>
+    <li>Subskrypcja może zaczynać się od bezpłatnego okresu próbnego, którego długość widzisz przed zakupem. Jeśli anulujesz subskrypcję przed jego końcem, nie zapłacisz nic.</li>
+    <li>Licencja jest niewyłączna i przeznaczona do własnego, niekomercyjnego użytku — Twojego i dzieci pod Twoją opieką.</li>
+    <li>Subskrypcja jest powiązana z kontem Google Play, na którym ją kupiono, a nie z danymi w Aplikacji. Po zmianie urządzenia albo ponownej instalacji odzyskujesz ją przyciskiem „Przywróć zakup".</li>
+  </ol>
+
+  <h2>4. Płatność, anulowanie i zwroty</h2>
+  <ol>
+    <li>Płatność w całości obsługuje Google Play Billing. Operator nie przyjmuje płatności bezpośrednio i nie przechowuje danych karty ani danych bankowych.</li>
+    <li>Cenę widzisz w Aplikacji przed potwierdzeniem zakupu; podaje ją Google Play w Twojej walucie.</li>
+    <li>Przed każdym zakupem Aplikacja prosi o rozwiązanie prostego zadania z dodawania. To bramka dla osoby dorosłej — dziecko nie kupi dostępu samo.</li>
+    <li>Subskrypcję anulujesz w każdej chwili w Google Play (Profil → Płatności i subskrypcje → Subskrypcje). Dostęp do bajek trwa do końca opłaconego okresu.</li>
+    <li>Zwroty rozpatruje Google Play zgodnie ze swoim regulaminem. Jeśli zwrot się nie powiedzie, napisz do nas — pomożemy, na ile pozwalają zasady sklepu.</li>
+  </ol>
+
+  <h2>5. Bajki w Aplikacji</h2>
+  <ol>
+    <li>Bajki, ilustracje, muzykę i nagrania przygotowaliśmy sami. Każdą bajkę przesłuchujemy i sprawdzamy, zanim trafi do Aplikacji.</li>
+    <li>Bajki, grafiki, nagrania i sam program są chronione prawem autorskim. Możesz ich słuchać i oglądać je w Aplikacji na własny użytek; nie wolno ich kopiować, odsprzedawać ani rozpowszechniać poza Aplikacją.</li>
+    <li>Nowe bajki dodajemy regularnie, bez konieczności aktualizowania Aplikacji. Zastrzegamy sobie prawo do zmiany lub usunięcia pojedynczych bajek.</li>
+    <li>Aplikacja nie pozwala publikować własnych treści innym użytkownikom — wszystkie bajki przygotowujemy my.</li>
+  </ol>
+
+  <h2>6. Zasady korzystania</h2>
+  <p>Korzystając z Aplikacji, zobowiązujesz się:</p>
+  <ul>
+    <li>używać jej zgodnie z przeznaczeniem,</li>
+    <li>nie próbować obchodzić bramki rodzicielskiej ani mechanizmu dostępu do bajek Premium,</li>
+    <li>nie ingerować w działanie Aplikacji ani serwera, z którego pobiera bajki.</li>
+  </ul>
+
+  <h2>7. Odpowiedzialność</h2>
+  <ol>
+    <li>Dokładamy starań, żeby Aplikacja działała poprawnie, ale nie gwarantujemy nieprzerwanej dostępności — pobranie bajki wymaga połączenia z internetem.</li>
+    <li>Wyłącznik czasowy zatrzymuje bajkę po wybranym czasie. Ustaw głośność urządzenia odpowiednią dla dziecka, zwłaszcza przy słuchaniu przez słuchawki.</li>
+  </ol>
+
+  <h2>8. Zmiany Regulaminu</h2>
+  <p>O istotnych zmianach poinformujemy w opisie aktualizacji Aplikacji w Google Play. Aktualna wersja jest zawsze dostępna pod tym adresem, z datą ostatniej zmiany na górze strony. Dalsze korzystanie z Aplikacji po wejściu zmian w życie oznacza ich akceptację.</p>
+
+  <h2>9. Kontakt</h2>
+  <p>Napisz na adres <a href="mailto:support@kidalu.com">support@kidalu.com</a>.</p>
+  <div class="people">
+    <div class="person"><b>Sebastian Rosiński</b> — <span class="role">Operator</span></div>
+    <div class="person"><b>Dawid Adamczyk</b> — <span class="role">Współautor</span></div>
+  </div>
+</article>
+
+<!-- ══════════════════ O APLIKACJI ══════════════════ -->
+<article class="doc-section" id="about">
+  <h2>O aplikacji</h2>
+  <p class="lede">Pięćdziesiąt bajek czytanych przez lektora, z ilustracjami, muzyką i efektami dźwiękowymi. Dziecko słucha i ogląda, a wyłącznik czasowy sam zatrzyma bajkę, gdy maluch zaśnie.</p>
+
+  <div class="pill-row">
+    <span class="pill">Od 3 lat</span><span class="pill">Język polski</span>
+    <span class="pill">Bez reklam</span><span class="pill">Bez konta</span>
+    <span class="pill">Android</span>
+  </div>
+
+  <h2>Jak to działa</h2>
+  <ul>
+    <li>Każda bajka jest podzielona na strony z ilustracją i tekstem, który przewija się razem z lektorem.</li>
+    <li>Muzyka i efekty dźwiękowe są ciche i nie zagłuszają lektora.</li>
+    <li>Bajka gra dalej przy wygaszonym ekranie; zatrzymasz ją z powiadomienia albo wyłącznikiem czasowym.</li>
+    <li>Bajki są podzielone na Przygody i Do snu, a ulubione zapamiętuje serduszko.</li>
+  </ul>
+
+  <h2>Czego w aplikacji nie ma</h2>
+  <ul>
+    <li>Nie ma kont, rejestracji ani logowania — po instalacji od razu można słuchać.</li>
+    <li>Nie ma reklam ani treści promocyjnych kierowanych do dziecka.</li>
+    <li>Nie ma dostępu do aparatu, zdjęć, mikrofonu, lokalizacji ani kontaktów.</li>
+  </ul>
+
+  <h2>Bajki darmowe i Kidalu Premium</h2>
+  <p>Trzy bajki są za darmo. Pozostałe odblokowuje subskrypcja Kidalu Premium, miesięczna albo roczna, którą anulujesz w każdej chwili w Google Play. Przed płatnością aplikacja zadaje zadanie z dodawania, żeby dziecko nie kupiło dostępu samo.</p>
+
+  <h2>Autorzy</h2>
+  <p>Aplikację tworzą Sebastian Rosiński i Dawid Adamczyk. Jest częścią serii Kidalu, do której należą też <a href="/czytanie-sylabami/">Nauka czytania sylabami</a>, <a href="/literki-i-cyferki/">Literki i Cyferki</a> oraz <a href="/kolorowanki/">Kolorowanki</a>.</p>
+</article>
+
+<!-- ══════════════════ USUWANIE DANYCH ══════════════════ -->
+<article class="doc-section" id="delete">
+  <h2>Usuwanie danych</h2>
+  <p class="lede">Aplikacja nie ma kont użytkowników, więc nie ma profilu, który trzeba byłoby zamykać. Wszystko, co aplikacja zapamiętuje, leży na urządzeniu.</p>
+
+  <div class="box">
+    <p><b>Odinstalowanie aplikacji usuwa wszystkie dane z urządzenia</b> — ulubione bajki, pobrane nagrania i ustawienia. Nie zostaje po nich kopia po naszej stronie, bo nigdy tam nie trafiły.</p>
+    <p>Jeśli szukasz tu instrukcji usunięcia konta: aplikacja nigdy nie zakłada konta, nie prosi o adres e-mail ani o hasło i nie tworzy profilu dziecka. Nie ma więc konta, które moglibyśmy usunąć.</p>
+  </div>
+
+  <h2>Jak wyczyścić dane bez odinstalowania</h2>
+  <ol>
+    <li>Otwórz <b>Ustawienia</b> systemu Android.</li>
+    <li>Przejdź do <b>Aplikacje</b> i wybierz <b>Bajki do słuchania</b>.</li>
+    <li>Wejdź w <b>Pamięć</b>, a następnie wybierz <b>Wyczyść dane</b>.</li>
+  </ol>
+  <p>Aplikacja wróci do stanu początkowego. Subskrypcja nie przepada — przywrócisz ją przyciskiem „Przywróć zakup" na ekranie Premium, ponieważ jest przypisana do Twojego konta Google Play, a nie do danych w aplikacji. Pamiętaj, że odinstalowanie aplikacji nie anuluje subskrypcji — anulujesz ją w Google Play.</p>
+
+  <h2>Dane statystyczne</h2>
+  <p>Statystyka użycia funkcji jest zbierana pod identyfikatorem instancji aplikacji, który nie wskazuje żadnej osoby. Identyfikator przestaje istnieć po odinstalowaniu aplikacji lub wyczyszczeniu jej danych, a wcześniej zebrane zdarzenia są automatycznie usuwane po maksymalnie 14 miesiącach.</p>
+  <p>Jeśli chcesz, żebyśmy usunęli dane statystyczne wcześniej, napisz do nas — potrzebny będzie przybliżony czas korzystania z aplikacji i model urządzenia, żebyśmy mogli odnaleźć właściwe zdarzenia.</p>
+
+  <h2>Serwer bajek</h2>
+  <p>Na serwerze, z którego aplikacja pobiera bajki, nie ma żadnych Twoich danych — aplikacja tylko z niego pobiera i niczego na nim nie zapisuje. Techniczne logi połączeń Cloudflare usuwa samoczynnie po kilku dniach.</p>
+
+  <h2>Dane subskrypcji</h2>
+  <p>Historia subskrypcji jest przechowywana przez Google Play i RevenueCat. Nie możemy jej usunąć, dopóki jest podstawą Twojego dostępu do bajek i dokumentem księgowym. Po wygaśnięciu subskrypcji możesz poprosić o usunięcie anonimowego identyfikatora z RevenueCat — napisz do nas. Sprawami płatności i zwrotów zajmuje się Google Play.</p>
+
+  <h2>Zgłoszenie żądania</h2>
+  <p>Napisz na adres <a href="mailto:support@kidalu.com">support@kidalu.com</a>. Odpowiadamy w ciągu 30 dni.</p>
+  <div class="people">
+    <div class="person"><b>Sebastian Rosiński</b> — <span class="role">Współadministrator danych</span></div>
+    <div class="person"><b>Dawid Adamczyk</b> — <span class="role">Współadministrator danych</span></div>
+  </div>
+</article>

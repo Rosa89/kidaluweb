@@ -12,7 +12,8 @@
     "docs": "dokumenty",
     "o_nas": "o-kidalu",
     "poradnik": "poradnik",
-    "kolorowanka": "kolorowanki"
+    "kolorowanka": "kolorowanki",
+    "audiobajki": "bajki-do-sluchania"
   },
   "nav": {
     "home": "Las",
@@ -52,6 +53,12 @@
         "url": "kolorowanka",
         "sign": "Koloruję",
         "tagline": "Maluj, koloruj i drukuj obrazki"
+      },
+      {
+        "key": "audiobajki",
+        "url": "audiobajki",
+        "sign": "Słucham",
+        "tagline": "Słuchaj bajek na dobranoc"
       }
     ],
     "sign_left": "Małe kroki, wielkie możliwości",
@@ -272,6 +279,73 @@
       ],
       "seo_title": "Kolorowanki dla dzieci — aplikacja do malowania | Kidalu",
       "description": "200 darmowych kolorowanek dla dzieci: dinozaury, robaczki, kwiaty i zwierzęta. Kolor jednym dotknięciem, pędzel, druk arkuszy. Bez reklam."
+    },
+    "audiobajki": {
+      "name": "Bajki do słuchania",
+      "sign": "Słucham",
+      "tagline": "Bajki do słuchania dla dzieci, czytane przez lektora na dobranoc.",
+      "features": [
+        {
+          "icon": "headphones",
+          "title": "50 bajek czytanych przez lektora",
+          "body": "Przygody, opowieści o przyjaźni i spokojne bajki do snu, nagrane z podziałem na role. Regularnie dochodzą nowe."
+        },
+        {
+          "icon": "book",
+          "title": "Tekst podąża za lektorem",
+          "body": "Każda strona bajki ma własną ilustrację i tekst, który przewija się razem z nagraniem — starsze dziecko może czytać razem z lektorem."
+        },
+        {
+          "icon": "star",
+          "title": "Muzyka i efekty dźwiękowe",
+          "body": "Delikatna muzyka i odgłosy, jak szum lasu czy stukot pociągu, budują nastrój, ale nie zagłuszają lektora."
+        },
+        {
+          "icon": "leaf",
+          "title": "Wyłącznik czasowy",
+          "body": "Ustaw, po ilu minutach bajka ma się zatrzymać. Gra dalej przy wygaszonym ekranie, więc dziecko zasypia, a telefon nie gra do rana."
+        },
+        {
+          "icon": "heart",
+          "title": "Ulubione i kategorie",
+          "body": "Bajki podzielone na Przygody i Do snu, wyszukiwarka i serduszko, które zapamiętuje ulubione opowieści."
+        },
+        {
+          "icon": "shield",
+          "title": "Zakupy tylko dla rodzica",
+          "body": "Trzy bajki są za darmo. Pozostałe odblokowuje subskrypcja, którą kupuje się za bramką rodzicielską — dziecko nie kupi niczego samo."
+        }
+      ],
+      "docs_label": "Polityka prywatności",
+      "lead": "Pięćdziesiąt bajek czytanych przez lektora, z ilustracjami, muzyką i efektami dźwiękowymi. Dziecko słucha i ogląda, a wyłącznik czasowy sam zatrzyma bajkę, gdy maluch zaśnie.",
+      "facts": [
+        "Dla dzieci od 3 lat",
+        "50 bajek, 3 za darmo",
+        "Po polsku",
+        "Bez reklam i bez konta"
+      ],
+      "who": [
+        {
+          "icon": "star",
+          "text": "Dzieci od 3 lat, które lubią słuchać bajek — i dorosłych, którzy słuchają razem z nimi"
+        },
+        {
+          "icon": "users",
+          "text": "Rodziców szukających spokojnego wieczornego rytuału bez reklam"
+        },
+        {
+          "icon": "check",
+          "text": "Podróży i chwil odpoczynku od ekranu — bajka gra także przy wygaszonym telefonie"
+        }
+      ],
+      "privacy": [
+        "Bez reklam i treści promocyjnych kierowanych do dziecka",
+        "Aplikacja nie wymaga konta ani logowania",
+        "Subskrypcję kupuje i anuluje wyłącznie rodzic — w Google Play"
+      ],
+      "seo_title": "Bajki do słuchania dla dzieci — audiobooki na dobranoc | Kidalu",
+      "description": "50 bajek do słuchania dla dzieci czytanych przez lektora: ilustracje, muzyka, efekty dźwiękowe i wyłącznik czasowy na dobranoc. Bez reklam.",
+      "compliance": "Zgodne z COPPA, art. 8 RODO i zasadami Google Play Families."
     }
   },
   "app_page": {
@@ -307,7 +381,7 @@
       },
       {
         "heading": "Co robimy",
-        "body": "Budujemy aplikacje na Androida, iPhone'a i iPada, które wprowadzają dziecko w świat liter, sylab i cyfr krok po kroku. Nauka czytania sylabami uczy składania sylab w słowa, Literki i Cyferki ćwiczą pisanie palcem po ekranie, a Kolorowanki to obrazki do malowania palcem i do druku. Wszystkie trzy aplikacje pobierzesz z Google Play i z App Store pod nazwą wydawcy Kidalu."
+        "body": "Budujemy aplikacje na Androida, iPhone'a i iPada, które wprowadzają dziecko w świat liter, sylab i cyfr krok po kroku. Nauka czytania sylabami uczy składania sylab w słowa, Literki i Cyferki ćwiczą pisanie palcem po ekranie, Kolorowanki to obrazki do malowania palcem i do druku, a Bajki do słuchania to opowieści czytane przez lektora na dobranoc. Wszystkie aplikacje znajdziesz w Google Play pod nazwą wydawcy Kidalu, a Czytanie, Literki i Kolorowanki także w App Store."
       },
       {
         "heading": "Dlaczego nam zaufasz",

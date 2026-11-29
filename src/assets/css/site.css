@@ -188,6 +188,7 @@ main{display:block}
 .card--czytanie .card-ico{background:#FBE2DE; color:var(--c-czytanie)}
 .card--literki .card-ico{background:#DDEFE1; color:var(--c-literki)}
 .card--kolorowanka .card-ico{background:#FDEBC8; color:var(--c-kolorowanka)}
+.card--audiobajki .card-ico{background:#DCE8F8; color:var(--c-audiobajki)}
 .cards--people>.card{padding:1.3rem 1.4rem}
 .role{margin:.1rem 0 .6rem; font-size:.9rem; color:var(--wood-dark)}
 .mail{color:var(--pine); font-weight:700; word-break:break-word}
@@ -283,6 +284,7 @@ main{display:block}
 .tick--czytanie{background:#FBE2DE; color:var(--c-czytanie)}
 .tick--literki{background:#DDEFE1; color:var(--c-literki)}
 .tick--kolorowanka{background:#FDEBC8; color:var(--c-kolorowanka)}
+.tick--audiobajki{background:#DCE8F8; color:var(--c-audiobajki)}
 .tick--shield{background:#DDEAF6; color:#2B6AAE}
 .ticks a,.prose a{color:var(--pine); font-weight:700}
 .fine{margin:.2rem 0 1rem; font-size:.88rem; color:var(--wood-dark)}
@@ -653,14 +655,18 @@ body.home .foot-links a:hover{color:#fff; border-bottom-color:#fff}
   }
   /* czytanie: sowa | domek (sowa 0,556h, zakładka --owl-in), drzwi na 59–82% domku (1,169h) → tabliczka za drzwiami.
      literki: domek | sowa, drzwi od 24% domku (0,844h) → tabliczka przed drzwiami.
-     kolorowanka: domek | sowa, drzwi od 20% domku (1,075h) → tabliczka przed drzwiami. */
+     kolorowanka: domek | sowa, drzwi od 20% domku (1,075h) → tabliczka przed drzwiami.
+     audiobajki: domek | sowa, drzwi od 21% domku (1,064h) → tabliczka przed drzwiami;
+     stoi na lewej polance, pod lewą wiszącą tabliczką, z dala od pnia drzewa. */
   .grove-slot--czytanie{--x:37%; --y:80%; --s:9.5; --sign:6; --owl-in:.26; --sl:calc(var(--h) * 1.27)}
   .grove-slot--literki{--x:70%; --y:68%; --s:8.5; --sign:5.8; --owl-in:.14; --sl:calc(var(--h) * .19 - var(--sw))}
   .grove-slot--kolorowanka{--x:48%; --y:56%; --s:7.2; --sign:5.6; --owl-in:.24; --sl:calc(var(--h) * .2 - var(--sw))}
+  .grove-slot--audiobajki{--x:23%; --y:62%; --s:7.8; --sign:5.6; --owl-in:.18; --sl:calc(var(--h) * .21 - var(--sw))}
   /* Okno węższe niż 16:10 obcina boki kadru — skrajne domki idą bliżej środka. */
   @media (max-aspect-ratio:16/10){
     .grove-slot--czytanie{--x:38%}
     .grove-slot--literki{--x:67%}
+    .grove-slot--audiobajki{--x:25%}
   }
 
   .tile{display:block}
@@ -680,6 +686,7 @@ body.home .foot-links a:hover{color:#fff; border-bottom-color:#fff}
   }
   .tile--literki .tile-owl{animation-delay:-2.6s}
   .tile--kolorowanka .tile-owl{animation-delay:-1.3s}
+  .tile--audiobajki .tile-owl{animation-delay:-3.9s}
   .flutter{
     inset:auto; top:50%; left:50%; translate:-50% -50%;
     width:var(--stage-w); height:var(--stage-h); z-index:3;
@@ -708,6 +715,7 @@ body.home .foot-links a:hover{color:#fff; border-bottom-color:#fff}
   .tile--czytanie .tile-board{--sign-img:url(../img/signpost-czytanie.webp); --ar:900/834; --pt:.234; --pr:.083; --pb:.34; --pl:.064}
   .tile--literki .tile-board{--sign-img:url(../img/signpost-literki.webp); --ar:900/802; --pt:.171; --pr:.083; --pb:.365; --pl:.064}
   .tile--kolorowanka .tile-board{--sign-img:url(../img/signpost-kolorowanka.webp); --ar:900/952; --pt:.182; --pr:.089; --pb:.525; --pl:.068}
+  .tile--audiobajki .tile-board{--sign-img:url(../img/signpost-audiobajki.webp); --ar:900/846; --pt:.165; --pr:.165; --pb:.47; --pl:.07}
   .tile-copy{flex:0 1 auto}
   .tile-name{font-size:calc(var(--sw) * .155); line-height:1; color:var(--ink); text-shadow:none; text-wrap:balance}
   .tile-tag{
