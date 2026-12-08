@@ -385,6 +385,7 @@ APP_STORE_ID_URLS = {
     "literki": "https://apps.apple.com/app/id6814286876",
     "czytanie": "https://apps.apple.com/app/id6814530037",
     "kolorowanka": "https://apps.apple.com/app/id6819872781",
+    "audiobajki": "https://apps.apple.com/pl/app/id6841183201",
 }
 
 
@@ -398,7 +399,7 @@ def test_app_store_dla_wszystkich_aplikacji():
     labels = {l: build.load_lang(l)["app_page"] for l in build.available_langs()}
     for lang in build.available_langs():
         urls = build.page_urls(build.load_lang(lang), lang)
-        for app_key in APP_STORE_ID_URLS:
+        for app_key in (k for k in APP_STORE_ID_URLS if k in build.apps_for(lang)):
             html = _page(urls[app_key])
             assert f'<a class="play" href="{build.play_url(app_key)}">{labels[lang]["play"]}</a>' in html, (app_key, lang)
             assert f'<a class="play" href="{APP_STORE_ID_URLS[app_key]}">{labels[lang]["app_store"]}</a>' in html, (app_key, lang)
@@ -444,7 +445,7 @@ def test_o_kidalu_pokazuje_autorow_ze_zdjeciami_i_app_store():
             assert f'alt="{member["name"]}"' in html, (lang, member["name"])
             assert (build.ASSETS / member["photo"]).exists(), member["photo"]
             assert f'href="{member["linkedin"]}"' in html, (lang, member["name"])
-        for app_key in APP_STORE_ID_URLS:
+        for app_key in (k for k in APP_STORE_ID_URLS if k in build.apps_for(lang)):
             assert f'href="{APP_STORE_ID_URLS[app_key]}"' in html, (lang, app_key)
 
 
@@ -829,8 +830,11 @@ def test_bajki_do_sluchania_tylko_w_polskiej_wersji():
     assert pl["audiobajki"] == "/bajki-do-sluchania/"
     assert pl["audiobajki_docs"] == "/bajki-do-sluchania/dokumenty/"
     page = _page(pl["audiobajki"])
-    assert "play--soon" in page  # do publikacji w Google Play: „Wkrótce”
-    assert "MobileApplication" not in page
+    # od 12.2026 w Google Play i App Store: dwa przyciski zamiast „Wkrótce”
+    assert "play--soon" not in page
+    assert f'href="{build.play_url("audiobajki")}"' in page
+    assert 'href="https://apps.apple.com/pl/app/id6841183201"' in page
+    assert "MobileApplication" in page
     assert 'href="/bajki-do-sluchania/dokumenty/"' in page
     assert 'class="grove-slot grove-slot--audiobajki"' in _page(pl["home"])
     assert 'href="/bajki-do-sluchania/dokumenty/"' in _page(pl["kontakt"])  # stopka
