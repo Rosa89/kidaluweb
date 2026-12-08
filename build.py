@@ -83,7 +83,7 @@ def apps_for(lang: str) -> list[str]:
 # Aplikacje, które są już opublikowane w Google Play. Aplikacja spoza zbioru ma
 # podstronę, ale zamiast przycisku sklepu plakietkę „wkrótce” i nie deklaruje
 # MobileApplication w danych strukturalnych — installUrl prowadziłby do 404.
-PLAY_LIVE: set[str] = {"czytanie", "literki", "kolorowanka"}
+PLAY_LIVE: set[str] = {"czytanie", "literki", "kolorowanka", "audiobajki"}
 
 
 def play_url(app_key: str) -> str:
@@ -96,19 +96,28 @@ APPLE_IDS = {
     "literki": "6814286876",
     "czytanie": "6814530037",
     "kolorowanka": "6819872781",
+    "audiobajki": "6841183201",
 }
 
 
+# Aplikacje dostępne w App Store tylko w jednym kraju. Link bez kraju otwiera
+# sklep amerykański (wg regionu odwiedzającego), gdzie takiej aplikacji nie ma
+# — dlatego dla nich podajemy sklep z kodem kraju.
+APPLE_STOREFRONT = {"audiobajki": "pl"}
+
+
 def app_store_url(app_key: str) -> str:
-    return f"https://apps.apple.com/app/id{APPLE_IDS[app_key]}"
+    country = APPLE_STOREFRONT.get(app_key)
+    prefix = f"{country}/" if country else ""
+    return f"https://apps.apple.com/{prefix}app/id{APPLE_IDS[app_key]}"
 
 
 # Aplikacje, dla których strona pokazuje przycisk „Pobierz z App Store"
 # i deklaruje operatingSystem "Android, iOS" w danych strukturalnych. Adres
 # aplikacji spoza zbioru zwraca 404 (czeka na recenzję Apple), więc przycisk
 # się dla niej nie renderuje. Klucz dopisać dopiero, gdy Apple zaakceptuje
-# daną aplikację. Od 11.2026 w App Store są wszystkie trzy.
-APP_STORE_LIVE: set[str] = {"czytanie", "literki", "kolorowanka"}
+# daną aplikację. Od 11.2026 w App Store są wszystkie trzy, od 12.2026 także Bajki.
+APP_STORE_LIVE: set[str] = {"czytanie", "literki", "kolorowanka", "audiobajki"}
 
 
 def asset_url(rel: str) -> str:
@@ -510,7 +519,7 @@ def build() -> list[Path]:
             **{**ctx, "page_key": "o_nas", "alternates": alternates("o_nas"),
                "team": TEAM,
                "app_store_links": [{"name": c["apps"][k]["name"], "url": app_store_url(k)}
-                                   for k in APPS if k in APP_STORE_LIVE]},
+                                   for k in apps_for(lang) if k in APP_STORE_LIVE]},
         )))
         pages.append(Page(urls["o_nas"], lang, "o_nas", lang_src + [TEMPLATES / "about.html.jinja"]))
 
